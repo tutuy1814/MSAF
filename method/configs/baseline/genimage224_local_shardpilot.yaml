@@ -1,0 +1,45 @@
+experiment:
+  name: genimage224_local_shardpilot
+  output_dir: /root/autodl-tmp/AIproject/logs/genimage224_local_shardpilot
+  seed: 42
+
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_shardpilot
+  hf_shuffle_seed: 42
+  hf_splits:
+    train: train
+    val: val
+    test: test
+  hf_slice:
+    train:
+      start: 0
+      count: 256
+    val:
+      start: 256
+      count: 64
+    test:
+      start: 320
+      count: 64
+  image_size: 224
+  num_workers: 0
+
+model:
+  name: baseline_detector
+  semantic_backbone: resnet18
+  semantic_pretrained: false
+  branch_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  checkpoint: /root/autodl-tmp/AIproject/logs/genimage224_local_shardpilot/best.pth
+
+train:
+  epochs: 1
+  batch_size: 8
+  lr: 0.0001
+  weight_decay: 0.0001
+
+eval:
+  threshold: 0.5
+  save_logits: true

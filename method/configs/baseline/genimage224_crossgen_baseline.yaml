@@ -1,0 +1,46 @@
+# E2 原型:严格 seen→unseen 生成器协议。
+# Seen(训练时见过):adm, midjourney, sd15, vqdm, wukong(5 个生成器的 shard)
+# Unseen(测试):glide 只在 test 出现,训练集中完全没有该生成器
+# 数据:GenImage224_crossgen 目录下,train-*.parquet 合并 5 shard,test-*.parquet 是纯 glide shard。
+experiment:
+  name: genimage224_crossgen_baseline
+  output_dir: /root/autodl-tmp/AIproject/logs/genimage224_crossgen_baseline
+  seed: 42
+
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_crossgen
+  hf_shuffle_seed: 42
+  hf_splits:
+    train: train
+    val: val
+    test: test
+  hf_slice:
+    train: {start: 0, count: 60000}     # 5 shard × 34k = 170k,我们取前 60k 即可作 pilot
+    val: {start: 0, count: 4000}
+    test: {start: 0, count: 5000}
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: baseline_detector
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  checkpoint: /root/autodl-tmp/AIproject/logs/genimage224_crossgen_baseline/best.pth
+
+train:
+  epochs: 3
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+
+eval:
+  threshold: 0.5
+  save_logits: true

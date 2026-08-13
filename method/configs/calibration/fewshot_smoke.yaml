@@ -1,0 +1,25 @@
+experiment:
+  name: fewshot_smoke
+  output_dir: logs/fewshot_smoke
+  seed: 42
+
+data:
+  support_manifest: data/metadata/splits/smoke_val.csv
+  query_manifest: data/metadata/splits/smoke_test.csv
+  image_size: 128
+  num_workers: 0
+
+model:
+  checkpoint: logs/smoke_test/best.pth
+  image_size: 128
+
+calibration:
+  shots: [4]
+  update_prototypes: true
+  update_temperature: true
+  update_fusion_bias: true
+  init_temperature: 1.0
+
+eval:
+  threshold: 0.5
+  save_logits: false

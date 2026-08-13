@@ -1,0 +1,17 @@
+baseline:
+  repo_path: /root/autodl-tmp/AIproject/baseline_aide
+  commit: 6725b71
+
+paths:
+  train_data_path: data/GenImage/train
+  eval_data_path: data/GenImage/test
+  resnet_path: pretrained_ckpts/resnet50.pth
+  convnext_path: pretrained_ckpts/open_clip_pytorch_model.bin
+  output_dir: experiments/baseline_repro/aide_official
+
+runtime:
+  gpu_num: 1
+  batch_size: 32
+  epochs: 20
+  blr: 0.0001
+

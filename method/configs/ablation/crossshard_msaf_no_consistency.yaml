@@ -1,0 +1,37 @@
+# E6 消融:关掉 consistency 辅助 loss。其他与 crossshard_msaf 对齐。
+experiment:
+  name: abl_no_consistency
+  output_dir: /root/autodl-tmp/AIproject/logs/abl_no_consistency
+  seed: 42
+
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_crossshard
+  hf_shuffle_seed: 42
+  hf_splits: {train: train, val: val, test: test}
+  hf_slice:
+    train: {start: 0, count: 24000}
+    val: {start: 0, count: 4000}
+    test: {start: 0, count: 5000}
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: msaf_fsc
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  local_dim: 128
+  spectral_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  spectral_scales: [112, 224]
+  quality_hidden_dim: 64
+  use_spectral: true
+  use_adaptive_fusion: true
+  checkpoint: /root/autodl-tmp/AIproject/logs/abl_no_consistency/best.pth
+
+train: {epochs: 3, batch_size: 32, lr: 0.0001, weight_decay: 0.0001}
+loss: {pos_weight: auto, consistency_weight: 0.0, diversity_weight: 0.05}   # <-- 消融关键点
+eval: {threshold: 0.5, save_logits: true}

@@ -1,0 +1,58 @@
+# 跨 shard MSAF-FSC pilot:和 genimage224_crossshard_baseline 同数据,换 MSAFFSCDetector。
+# 目的:看看多尺度多域融合能否在 seen→unseen 下得到比 baseline 更好的 ranking/校准。
+# 注意:fewshot 校准不在这里做,在 configs/calibration/ 下的后续 config 里做。
+experiment:
+  name: genimage224_crossshard_msaf
+  output_dir: /root/autodl-tmp/AIproject/logs/genimage224_crossshard_msaf
+  seed: 42
+
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_crossshard
+  hf_shuffle_seed: 42
+  hf_splits:
+    train: train
+    val: val
+    test: test
+  hf_slice:
+    train:
+      start: 0
+      count: 24000
+    val:
+      start: 0
+      count: 4000
+    test:
+      start: 0
+      count: 5000
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: msaf_fsc
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  local_dim: 128
+  spectral_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  spectral_scales: [112, 224]
+  quality_hidden_dim: 64
+  use_spectral: true
+  checkpoint: /root/autodl-tmp/AIproject/logs/genimage224_crossshard_msaf/best.pth
+
+train:
+  epochs: 3
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+  consistency_weight: 0.1
+  diversity_weight: 0.05
+
+eval:
+  threshold: 0.5
+  save_logits: true

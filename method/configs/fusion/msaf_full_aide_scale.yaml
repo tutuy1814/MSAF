@@ -1,0 +1,45 @@
+# MSAF-FSC 在 AIDE 同等数据规模/分辨率上重训,做公平 baseline 对比。
+# 数据:aide_train (60000) + aide_val (1000 adm),image_size=256,20 epochs。
+# 与 baseline_aide/main_finetune.py 启动的 AIDE E0 full 实验完全可比。
+experiment:
+  name: msaf_full_aide_scale
+  output_dir: /root/autodl-tmp/AIproject/msaf_fsc_project/experiments/main_results/msaf_full_aide_scale
+  seed: 42
+
+data:
+  format: folder_two_level
+  roots:
+    train: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_train
+    val: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_val
+  image_size: 256
+  num_workers: 4
+
+model:
+  name: msaf_fsc
+  semantic_backbone: resnet50
+  semantic_pretrained: true
+  branch_dim: 256
+  local_dim: 128
+  spectral_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 4
+  topk_poor: 4
+  spectral_scales: [128, 256]
+  quality_hidden_dim: 64
+  use_spectral: true
+  use_adaptive_fusion: true
+
+train:
+  epochs: 20
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+  consistency_weight: 0.1
+  diversity_weight: 0.05
+
+eval:
+  threshold: 0.5
+  save_logits: true

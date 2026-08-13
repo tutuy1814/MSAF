@@ -1,0 +1,53 @@
+experiment:
+  name: genimage224_crossshard_baseline
+  output_dir: /root/autodl-tmp/AIproject/logs/genimage224_crossshard_baseline
+  seed: 42
+
+# 三个不同 shard:
+#   train-00000-of-00007.parquet -> data/train-*.parquet
+#   val-00000-of-00018.parquet   -> data/val-*.parquet
+#   test-00000-of-00017.parquet  -> data/test-*.parquet
+# 每个 shard 内部先 shuffle(seed=42) 再取前 N 条,避免 shard 内顺序偏置导致单类切片。
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_crossshard
+  hf_shuffle_seed: 42
+  hf_splits:
+    train: train
+    val: val
+    test: test
+  hf_slice:
+    train:
+      start: 0
+      count: 24000
+    val:
+      start: 0
+      count: 4000
+    test:
+      start: 0
+      count: 5000
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: baseline_detector
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  checkpoint: /root/autodl-tmp/AIproject/logs/genimage224_crossshard_baseline/best.pth
+
+train:
+  epochs: 3
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+
+eval:
+  threshold: 0.5
+  save_logits: true

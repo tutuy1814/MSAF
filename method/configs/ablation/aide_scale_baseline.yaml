@@ -1,0 +1,38 @@
+# Ablation #1: BaselineDetector (semantic + local, no spectral, no adaptive fusion)
+# 用 concat + linear head 融合两路。和 MSAF full 同数据/同 epoch 数,作为 lower-bound。
+experiment:
+  name: aide_scale_baseline
+  output_dir: /root/autodl-tmp/AIproject/msaf_fsc_project/experiments/ablation/aide_scale_baseline
+  seed: 42
+
+data:
+  format: folder_two_level
+  roots:
+    train: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_train
+    val: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_val
+  image_size: 256
+  num_workers: 4
+
+model:
+  name: baseline_detector
+  semantic_backbone: resnet50
+  semantic_pretrained: true
+  branch_dim: 256
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 4
+  topk_poor: 4
+
+train:
+  epochs: 10
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+  consistency_weight: 0.0
+  diversity_weight: 0.0
+
+eval:
+  threshold: 0.5
+  save_logits: true

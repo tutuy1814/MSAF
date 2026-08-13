@@ -1,0 +1,26 @@
+experiment:
+  name: fewshot_proto_temp
+  output_dir: logs/fewshot_proto_temp
+  seed: 42
+
+data:
+  support_manifest: data/metadata/fewshot_support/target_5shot_support.csv
+  query_manifest: data/metadata/fewshot_support/target_query.csv
+  image_size: 224
+  num_workers: 4
+
+model:
+  checkpoint: checkpoints/msaf_stage1_best.pth
+  image_size: 224
+
+calibration:
+  shots: [1, 5, 10, 20]
+  update_prototypes: true
+  update_temperature: true
+  update_fusion_bias: true
+  init_temperature: 1.0
+
+eval:
+  threshold: 0.5
+  save_logits: true
+

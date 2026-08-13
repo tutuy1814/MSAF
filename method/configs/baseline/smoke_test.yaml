@@ -1,0 +1,40 @@
+experiment:
+  name: smoke_test
+  output_dir: logs/smoke_test
+  seed: 42
+
+data:
+  train_manifest: data/metadata/splits/smoke_train.csv
+  val_manifest: data/metadata/splits/smoke_val.csv
+  test_manifest: data/metadata/splits/smoke_test.csv
+  image_size: 128
+  num_workers: 0
+
+model:
+  name: msaf_fsc_detector
+  semantic_backbone: resnet18
+  semantic_pretrained: false
+  branch_dim: 64
+  spectral_dim: 32
+  local_dim: 32
+  multi_scale_patch_sizes: [32, 64]
+  topk_rich: 2
+  topk_poor: 2
+  spectral_scales: [128, 160, 224]
+  quality_hidden_dim: 32
+  # used by eval.py only; ignored by train.py
+  checkpoint: logs/smoke_test/best.pth
+
+train:
+  epochs: 1
+  batch_size: 2
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  consistency_weight: 0.05
+  diversity_weight: 0.01
+
+eval:
+  threshold: 0.5
+  save_logits: true

@@ -1,0 +1,27 @@
+experiment:
+  name: loo_adm_baseline
+  output_dir: /root/autodl-tmp/AIproject/logs/loo_adm
+  seed: 42
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_loo_adm
+  hf_shuffle_seed: 42
+  hf_splits: {train: train, val: val, test: test}
+  hf_slice:
+    train: {start: 0, count: 48000}
+    val: {start: 0, count: 3000}
+    test: {start: 3000, count: 5000}
+  image_size: 224
+  num_workers: 4
+model:
+  name: baseline_detector
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  checkpoint: /root/autodl-tmp/AIproject/logs/loo_adm/best.pth
+train: {epochs: 2, batch_size: 32, lr: 0.0001, weight_decay: 0.0001}
+loss: {pos_weight: auto}
+eval: {threshold: 0.5, save_logits: true}

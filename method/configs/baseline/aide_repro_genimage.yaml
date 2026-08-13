@@ -1,0 +1,36 @@
+experiment:
+  name: baseline_aide_repro_genimage
+  output_dir: logs/baseline_aide_repro_genimage
+  seed: 42
+
+data:
+  train_manifest: data/metadata/splits/genimage_train_seen.csv
+  val_manifest: data/metadata/splits/genimage_val_seen.csv
+  test_manifest: data/metadata/splits/genimage_test_unseen.csv
+  image_size: 224
+  num_workers: 8
+
+model:
+  name: baseline_detector
+  semantic_backbone: convnext_tiny
+  branch_dim: 256
+  num_classes: 1
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 4
+  topk_poor: 4
+
+train:
+  epochs: 20
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+  amp: true
+  grad_clip: 1.0
+
+loss:
+  bce_weight: 1.0
+
+eval:
+  threshold: 0.5
+  save_logits: true
+

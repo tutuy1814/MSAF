@@ -1,0 +1,58 @@
+# MSAF-FSCNet pilot 配置:和 genimage224_valshard_realbaseline 同数据同切片,换成 MSAFFSCDetector。
+# 目的:在同 shard pilot 上直接对比 baseline(semantic+local 拼接)与 MSAF 全模型(语义+局部+频域 + 质量感知自适应融合)。
+# 注意:这仍然是同 shard pilot,不是 E1 主实验,数据域和规模都不够。
+experiment:
+  name: genimage224_valshard_msaf
+  output_dir: /root/autodl-tmp/AIproject/logs/genimage224_valshard_msaf
+  seed: 42
+
+data:
+  format: hf_parquet
+  hf_root: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage224_shardpilot
+  hf_shuffle_seed: 42
+  hf_splits:
+    train: train
+    val: val
+    test: test
+  hf_slice:
+    train:
+      start: 0
+      count: 24000
+    val:
+      start: 24000
+      count: 4000
+    test:
+      start: 28000
+      count: 5053
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: msaf_fsc
+  semantic_backbone: resnet18
+  semantic_pretrained: true
+  branch_dim: 128
+  local_dim: 128
+  spectral_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 2
+  topk_poor: 2
+  spectral_scales: [112, 224]
+  quality_hidden_dim: 64
+  use_spectral: true
+  checkpoint: /root/autodl-tmp/AIproject/logs/genimage224_valshard_msaf/best.pth
+
+train:
+  epochs: 3
+  batch_size: 32
+  lr: 0.0001
+  weight_decay: 0.0001
+
+loss:
+  pos_weight: auto
+  consistency_weight: 0.1
+  diversity_weight: 0.05
+
+eval:
+  threshold: 0.5
+  save_logits: true

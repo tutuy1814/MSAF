@@ -1,0 +1,27 @@
+experiment:
+  name: aide_scale_fatformer
+  output_dir: /root/autodl-tmp/AIproject/msaf_fsc_project/experiments/baseline/aide_scale_fatformer
+  seed: 42
+data:
+  format: folder_two_level
+  roots:
+    train: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_train
+    val: /root/autodl-tmp/AIproject/msaf_fsc_project/data/GenImage/aide_val
+  image_size: 224
+  num_workers: 4
+model:
+  name: fatformer
+  backbone: vit_base_patch16_224.mae
+  pretrained: true
+  adapter_dim: 64
+  num_adapters: 3
+train:
+  epochs: 10
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+loss:
+  pos_weight: auto
+eval:
+  threshold: 0.5
+  save_logits: true

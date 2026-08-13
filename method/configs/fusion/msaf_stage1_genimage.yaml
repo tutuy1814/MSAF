@@ -1,0 +1,41 @@
+experiment:
+  name: msaf_stage1_genimage
+  output_dir: logs/msaf_stage1_genimage
+  seed: 42
+
+data:
+  train_manifest: data/metadata/splits/genimage_train_seen.csv
+  val_manifest: data/metadata/splits/genimage_val_seen.csv
+  test_manifest: data/metadata/splits/genimage_test_unseen.csv
+  image_size: 224
+  num_workers: 8
+
+model:
+  name: msaf_fsc_detector
+  semantic_backbone: convnext_tiny
+  branch_dim: 256
+  spectral_dim: 128
+  local_dim: 128
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 4
+  topk_poor: 4
+  spectral_scales: [224, 320, 448]
+  quality_hidden_dim: 64
+
+train:
+  epochs: 30
+  batch_size: 24
+  lr: 0.0001
+  weight_decay: 0.0001
+  amp: true
+  grad_clip: 1.0
+
+loss:
+  bce_weight: 1.0
+  consistency_weight: 0.1
+  diversity_weight: 0.05
+
+eval:
+  threshold: 0.5
+  save_logits: true
+

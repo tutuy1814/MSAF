@@ -1,0 +1,27 @@
+experiment:
+  name: ablation_wo_spectral
+  output_dir: logs/ablation_wo_spectral
+  seed: 42
+
+data:
+  train_manifest: data/metadata/splits/genimage_train_seen.csv
+  val_manifest: data/metadata/splits/genimage_val_seen.csv
+  test_manifest: data/metadata/splits/genimage_test_unseen.csv
+  image_size: 224
+  num_workers: 8
+
+model:
+  name: msaf_fsc_detector
+  semantic_backbone: convnext_tiny
+  branch_dim: 256
+  use_spectral: false
+  multi_scale_patch_sizes: [64, 128]
+  topk_rich: 4
+  topk_poor: 4
+
+train:
+  epochs: 30
+  batch_size: 24
+  lr: 0.0001
+  weight_decay: 0.0001
+
