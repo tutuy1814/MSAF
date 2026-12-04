@@ -1,0 +1,16 @@
+# Local Python environments and generated caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local experiment artifacts are not part of the source release.
+/revision/outputs/
+/method/experiments/
+*.pt
+*.pth
+*.ckpt
+.env
+.env.*

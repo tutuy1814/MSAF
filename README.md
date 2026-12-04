@@ -4,6 +4,19 @@ This repository contains the code release for the paper on robust
 AI-generated image detection with multi-scale adaptive fusion and few-shot
 calibration.
 
+## Revision Supplement
+
+The additive [`revision/`](revision/README.md) directory contains the revision
+reference implementation of the three branch heads, adaptive gate, training
+objective, and few-shot calibrators, plus synthetic smoke tests and snapshot
+plotting scripts. See its README for input contracts, installation, and tests.
+
+The original `method/`, `experiment_scripts/`, and `figure_scripts/` workflows
+are retained unchanged. The supplement has a separate API: it is not wired into
+the original training entry points, and legacy checkpoint compatibility has
+not been established. Its smoke tests do not reproduce the paper's benchmark
+results; its plots use embedded summary arrays rather than raw predictions.
+
 ## Contents
 
 ```text
@@ -23,6 +36,9 @@ experiment_scripts/
 
 figure_scripts/
   Scripts used to generate architecture diagrams and paper result figures.
+
+revision/
+  Revision reference modules, implementation notes, tests, and plotting scripts.
 ```
 
 ## What Is Included

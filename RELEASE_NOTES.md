@@ -1,5 +1,21 @@
 # Release Notes
 
+## 2026-12-04: Revision Reference Supplement
+
+- Added `revision/` alongside, not in place of, the original training code.
+- Documented module inputs, the gate's gradient paths, loss projections, and
+  the implemented calibration objective and support-size convention.
+- Added a standalone dependency list and CPU-compatible unit/smoke tests.
+- Replaced the supplement's machine-specific plotting destination with
+  `--output-dir`; preserved its supplied numerical arrays.
+- Clarified that synthetic checks and snapshot plots are not benchmark reruns.
+- Recorded implementation limitations, including external MAE token extraction
+  and the supplied quality-statistic normalization constants, in
+  `revision/IMPLEMENTATION_NOTES.md`.
+
+No datasets, checkpoints, private review correspondence, or manuscript files
+are included. The original three source directories are unchanged.
+
 ## GitHub upload package
 
 This package was prepared as a clean code release for manuscript review and
